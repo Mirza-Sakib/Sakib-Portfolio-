@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mirza Sakib — Product Management Specialist</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230ea5e9'/><text y='.9em' font-size='70' x='12'>📊</text></svg>"/>
+<meta name="description" content="Mirza Sakib — Product Management Specialist. Translating customer insights into innovative digital solutions."/>
+<meta property="og:title" content="Mirza Sakib — Product Management Specialist"/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap" rel="stylesheet"/>
+<style>
+/* ── LIGHT PREMIUM PALETTE ── */
+:root{
+  --bg:#0a0f1e;
+  --bg2:#0d1528;
+  --bg3:#111d35;
+  --card:#0d1528;
+  --accent:#4db8e8;
+  --accent2:#2a9fd6;
+  --accent-glow:rgba(77,184,232,0.12);
+  --gold:#f0c070;
+  --text:#dce8f5;
+  --muted:#6e8caa;
+  --border:rgba(77,184,232,0.18);
+  --shadow:0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.45);
+  --green:#3dd68c;
+  --strip-speed:30s;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* subtle grain */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;}
+
+/* ── CURSOR ── */
+#cur-dot{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--accent);transition:width .2s,height .2s,background .2s;}
+#cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(14,165,233,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);will-change:transform;transition:width .25s,height .25s,border-color .25s;}
+body.ch #cur-dot{width:13px;height:13px;background:var(--gold);}
+body.ch #cur-ring{width:46px;height:46px;border-color:rgba(245,158,11,0.5);}
+
+/* ── SCROLL PROGRESS ── */
+#sp{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--accent),var(--gold));width:0%;z-index:999;border-radius:0 2px 2px 0;}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity .4s ease;}
+#loader.done{opacity:0;pointer-events:none;}
+#lsvg{width:120px;height:60px;}
+#lpath{stroke-dasharray:400;stroke-dashoffset:400;animation:drawStroke 1s ease forwards;}
+@keyframes drawStroke{to{stroke-dashoffset:0;}}
+#lbar{width:180px;height:2px;background:rgba(14,165,233,0.15);border-radius:2px;overflow:hidden;}
+#lfill{height:100%;width:0%;background:linear-gradient(to right,var(--accent),var(--gold));animation:loadFill 1s ease forwards;}
+@keyframes loadFill{to{width:100%;}}
+
+/* ── TICKER ── */
+#ticker{background:rgba(30,58,138,0.04);border-bottom:1px solid var(--border);padding:.38rem 0;overflow:hidden;position:fixed;top:0;left:0;right:0;z-index:201;}
+.t-track{display:flex;gap:2rem;width:max-content;animation:marquee var(--strip-speed) linear infinite;}
+.t-track:hover{animation-play-state:paused;}
+.t-item{display:flex;align-items:center;gap:.4rem;padding:0 1rem;font-size:.67rem;font-weight:700;color:var(--muted);letter-spacing:.08em;white-space:nowrap;}
+.t-item span{color:var(--accent);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SIDEBAR ── */
+#sb{position:fixed;left:0;top:0;bottom:0;width:66px;background:var(--bg);backdrop-filter:blur(20px);border-right:1px solid var(--border);z-index:200;display:flex;flex-direction:column;align-items:center;padding:1.5rem 0;gap:.25rem;transition:width .3s cubic-bezier(.22,1,.36,1);box-shadow:2px 0 20px rgba(0,0,0,0.2);}
+#sb:hover{width:196px;}
+.sb-logo{font-size:.68rem;font-weight:900;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.4rem;width:100%;text-align:center;white-space:nowrap;overflow:hidden;}
+.sb-a{display:flex;align-items:center;gap:.85rem;width:100%;padding:.7rem 1.2rem;text-decoration:none;color:var(--muted);border-left:2px solid transparent;transition:all .25s;overflow:hidden;}
+.sb-a:hover,.sb-a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-glow);}
+.sb-ic{font-size:.95rem;flex-shrink:0;width:24px;text-align:center;}
+.sb-lb{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .2s .1s;}
+#sb:hover .sb-lb{opacity:1;}
+.sb-btm{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;padding:0 .7rem;}
+.sb-cv{background:var(--accent);color:#fff;font-size:.63rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;text-decoration:none;transition:all .3s;white-space:nowrap;overflow:hidden;padding:.5rem;width:42px;text-align:center;display:block;}
+#sb:hover .sb-cv{width:100%;padding:.5rem 1rem;}
+.sb-cv:hover{background:var(--accent2);}
+.sb-theme{background:none;border:1px solid var(--border);border-radius:50%;width:30px;height:30px;color:var(--muted);font-size:.85rem;cursor:none;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.sb-theme:hover{border-color:var(--accent);color:var(--accent);}
+
+#main{margin-left:66px;margin-top:28px;}
+
+/* ── BUTTONS ── */
+.btn{padding:.7rem 1.6rem;font-family:'Lato',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:6px;cursor:none;transition:all .3s;display:inline-block;}
+.btn-p{background:var(--accent);color:#fff;border:none;box-shadow:0 4px 16px rgba(14,165,233,0.3);}
+.btn-p:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,165,233,0.4);}
+.btn-o{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+.btn-o:hover{background:var(--accent-glow);transform:translateY(-2px);}
+.btn-g{background:transparent;color:var(--muted);border:1px solid var(--border);font-size:.74rem;padding:.65rem 1.3rem;}
+.btn-g:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── SECTIONS ── */
+section{padding:5.5rem 4rem;position:relative;}
+.sec-lbl{font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.8rem;}
+.sec-lbl::after{content:'';flex:1;max-width:55px;height:1px;background:var(--accent);}
+.sec-tt{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:900;margin-bottom:3rem;line-height:1.2;color:var(--text);}
+.fis{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.fis.vis{opacity:1;transform:translateY(0);}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5rem 4rem 4rem;position:relative;overflow:hidden;gap:3rem;background:linear-gradient(135deg,#060c1a 0%,#0a0f1e 50%,#0d1528 100%);}
+
+
+
+
+
+
+@keyframes fadeIn{to{opacity:1;}}
+
+5%{opacity:1;}95%{opacity:1;}100%{top:100%;opacity:0;}}
+
+/* HERO LEFT */
+.hl{position:relative;z-index:5;}
+
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.5);opacity:.5;}}
+
+
+/* 3D NAME with CSS extrusion */
+.h-name{font-size:clamp(2.8rem,5vw,4.6rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.3rem;white-space:nowrap;}
+.h-name .word{display:inline-block;overflow:hidden;vertical-align:bottom;margin-right:.2em;}
+.h-name .wi{display:inline-block;transform:translateY(110%);opacity:0;}
+.h-name .wi.rev{animation:wordReveal .75s cubic-bezier(.22,1,.36,1) forwards;}
+@keyframes wordReveal{to{transform:translateY(0);opacity:1;}}
+/* First name — dark text with 3D extrusion shadow */
+.h-name .first{
+  color:var(--text);
+  text-shadow:
+    1px 1px 0 rgba(14,165,233,.15),
+    2px 2px 0 rgba(14,165,233,.12),
+    3px 3px 0 rgba(14,165,233,.09),
+    4px 4px 0 rgba(14,165,233,.06),
+    5px 5px 8px rgba(14,165,233,.1);
+}
+/* Last name — accent blue with deeper 3D extrusion */
+.h-name .last{
+  color:var(--accent);
+  text-shadow:
+    1px 1px 0 rgba(2,132,199,.3),
+    2px 2px 0 rgba(2,132,199,.25),
+    3px 3px 0 rgba(2,132,199,.2),
+    4px 4px 0 rgba(2,132,199,.15),
+    5px 5px 0 rgba(2,132,199,.1),
+    6px 6px 12px rgba(2,132,199,.15);
+}
+.h-name:hover .first{animation:glitch3d .5s steps(2) forwards;}
+@keyframes glitch3d{
+  0%{text-shadow:2px 0 rgba(255,50,50,.3),-2px 0 rgba(0,200,255,.3),1px 1px 0 rgba(14,165,233,.15),2px 2px 0 rgba(14,165,233,.1);}
+  50%{text-shadow:-3px 0 rgba(255,50,50,.25),3px 0 rgba(0,200,255,.25);}
+  100%{text-shadow:1px 1px 0 rgba(14,165,233,.15),2px 2px 0 rgba(14,165,233,.12),3px 3px 0 rgba(14,165,233,.09),4px 4px 0 rgba(14,165,233,.06),5px 5px 8px rgba(14,165,233,.1);}
+}
+
+.h-role-label{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.2rem;opacity:0;animation:fadeUp .6s .35s forwards;display:flex;align-items:center;gap:.8rem;}
+.h-role-label::before{content:'';flex-shrink:0;width:22px;height:1.5px;background:var(--accent);display:inline-block;}
+.h-role-label::after{content:'';flex-shrink:0;width:22px;height:1.5px;background:var(--accent);display:inline-block;}
+
+
+.h-desc{font-size:.98rem;font-weight:300;color:var(--muted);line-height:1.9;max-width:500px;margin-bottom:1.4rem;opacity:0;filter:blur(5px);animation:descReveal 1s 1.3s forwards;}
+@keyframes descReveal{to{opacity:1;filter:blur(0);}}
+.h-roles{display:flex;align-items:center;gap:.6rem;margin-bottom:1.8rem;font-size:.84rem;color:var(--muted);opacity:0;animation:fadeUp .8s 1.5s forwards;}
+.h-rl{color:var(--accent);font-weight:700;}
+.h-typed{color:var(--text);font-weight:700;border-right:2px solid var(--accent);padding-right:3px;animation:cursorBlink .75s step-end infinite;}
+@keyframes cursorBlink{0%,100%{border-color:var(--accent);}50%{border-color:transparent;}}
+.h-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s 1.7s forwards;}
+
+/* HERO RIGHT — DASHBOARD MOCKUP */
+.hr{position:relative;z-index:5;opacity:0;animation:fadeUp 1s .9s forwards;}
+.dash{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+.dash::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--accent),var(--gold));}
+.dash-pulse{width:8px;height:8px;border-radius:50%;background:var(--green);position:absolute;top:1.2rem;right:1.2rem;box-shadow:0 0 8px var(--green);animation:pulse 1.5s ease-in-out infinite;}
+.dash-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.dash-tt{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;}
+.dash-dots{display:flex;gap:.32rem;}
+.dash-dot{width:8px;height:8px;border-radius:50%;}
+.dash-dot:nth-child(1){background:#ff5f57;}
+.dash-dot:nth-child(2){background:#febc2e;}
+.dash-dot:nth-child(3){background:#28c840;}
+.dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem;}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem;transition:transform .2s,box-shadow .2s;}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.kpi-l{font-size:.58rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;}
+.kpi-v{font-size:1.5rem;font-weight:900;color:var(--accent);line-height:1;}
+.kpi-c{font-size:.6rem;font-weight:700;color:var(--green);margin-top:.2rem;}
+.dash-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.dash-bc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.8rem;}
+.bar-tt{font-size:.58rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;}
+/* 3D BAR CHART */
+.bars-3d{display:flex;align-items:flex-end;gap:.4rem;height:65px;perspective:200px;}
+.bar-3d-w{display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end;position:relative;}
+.bar-3d{width:100%;border-radius:3px 3px 0 0;position:relative;transform-style:preserve-3d;transition:height 1.5s cubic-bezier(.22,1,.36,1);}
+.bar-3d-face{position:absolute;width:100%;background:linear-gradient(to top,var(--accent),rgba(14,165,233,.5));}
+.bar-3d-top{position:absolute;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.4);border-radius:3px 3px 0 0;}
+.bar-3d-side{position:absolute;top:0;right:-5px;width:5px;bottom:0;background:var(--accent2);transform:skewY(-2deg);border-radius:0 2px 0 0;}
+.bar-3d::after{content:attr(data-l);position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:.48rem;color:var(--muted);white-space:nowrap;font-weight:700;}
+.dash-donut{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.8rem;display:flex;flex-direction:column;align-items:center;}
+.donut-tt{font-size:.58rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem;align-self:flex-start;}
+.donut-w{position:relative;width:68px;height:68px;}
+.donut-w svg{transform:rotate(-90deg);}
+.donut-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:var(--accent);}
+
+/* HERO BADGES */
+.h-badge{position:absolute;right:4.5rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.3rem;opacity:0;animation:slideInR .9s 1.8s cubic-bezier(.22,1,.36,1) forwards;}
+@keyframes slideInR{from{opacity:0;transform:translateY(-50%) translateX(35px);}to{opacity:1;transform:translateY(-50%) translateX(0);}}
+.hb-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.9rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);text-align:center;transition:all .3s;}
+.hb-item:hover{border-color:var(--accent);transform:scale(1.06) translateX(-3px);box-shadow:var(--shadow-lg);}
+.hb-num{font-size:1.6rem;font-weight:900;color:var(--accent);line-height:1;}
+.hb-lbl{font-size:.58rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.h-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;animation:bounceY 2s infinite;}
+.h-scroll::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,var(--accent),transparent);}
+@keyframes bounceY{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(5px);}}
+
+
+
+/* ── 3D SKILL CUBE ── */
+.cube-wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem;}
+.cube-controls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.3rem;}
+.cube-btn{padding:.3rem .7rem;background:var(--accent-glow);border:1px solid var(--border);border-radius:6px;font-size:.62rem;font-weight:700;color:var(--accent);cursor:pointer;transition:all .2s;letter-spacing:.06em;text-transform:uppercase;}
+.cube-btn:hover,.cube-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.cube-wrap h3{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;}
+.cube-scene{width:230px;height:230px;perspective:700px;margin:0 auto;cursor:pointer;}
+.cube{width:100%;height:100%;transform-style:preserve-3d;animation:rotateCube 12s linear infinite;position:relative;}
+.cube-face{position:absolute;width:230px;height:230px;border:1.5px solid rgba(30,58,138,.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1.2rem;text-align:center;backdrop-filter:blur(8px);}
+.face-front {background:rgba(30,58,138,.05);transform:translateZ(115px);}
+.face-back  {background:rgba(245,158,11,.06);transform:rotateY(180deg) translateZ(115px);}
+.face-right {background:rgba(16,185,129,.05);transform:rotateY(90deg) translateZ(115px);}
+.face-left  {background:rgba(139,92,246,.06);transform:rotateY(-90deg) translateZ(115px);}
+.face-top   {background:rgba(30,58,138,.04);transform:rotateX(90deg) translateZ(115px);}
+.face-bottom{background:rgba(245,158,11,.04);transform:rotateX(-90deg) translateZ(115px);}
+@keyframes rotateCube{
+  0%  {transform:rotateX(0deg) rotateY(0deg);}
+  25% {transform:rotateX(15deg) rotateY(90deg);}
+  50% {transform:rotateX(0deg) rotateY(180deg);}
+  75% {transform:rotateX(-15deg) rotateY(270deg);}
+  100%{transform:rotateX(0deg) rotateY(360deg);}
+}
+.cube-face-icon{font-size:1.6rem;}
+.cube-face-tt{font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;}
+.cube-face-tags{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;}
+.cube-face-tag{font-size:.56rem;padding:.15rem .45rem;background:var(--accent-glow);border:1px solid var(--border);border-radius:6px;color:var(--accent);font-weight:700;}
+
+/* ── IMPACT ── */
+#impact{background:var(--bg2);padding:5rem 4rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.imp-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1000px;margin:0 auto;text-align:center;}
+.imp-item{position:relative;}
+.imp-num{font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:900;line-height:1;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.4rem;}
+.imp-lbl{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.imp-div{position:absolute;right:0;top:20%;bottom:20%;width:1px;background:var(--border);}
+
+/* ── TOOLS ── */
+#tools{background:var(--card);padding:2.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.tools-lbl{font-size:.66rem;font-weight:700;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:1.5rem;}
+.tools-wrap{overflow:hidden;position:relative;}
+.tools-wrap::before,.tools-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;}
+.tools-wrap::before{left:0;background:linear-gradient(to right,var(--card),transparent);}
+.tools-wrap::after{right:0;background:linear-gradient(to left,var(--card),transparent);}
+.tools-track{display:flex;gap:1rem;width:max-content;animation:marquee var(--strip-speed) linear infinite;padding:0 1rem;}
+.tools-track:hover{animation-play-state:paused;}
+.t-chip{display:flex;align-items:center;gap:.45rem;padding:.45rem .9rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;white-space:nowrap;font-size:.76rem;color:var(--muted);transition:all .25s;cursor:default;box-shadow:0 1px 4px rgba(15,23,42,.05);}
+.t-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow);}
+
+/* ── ABOUT ── */
+#about{background:var(--bg);}
+.about-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:3.5rem;align-items:start;}
+.a-photo-w{display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.a-photo{width:175px;height:175px;border-radius:50%;background:var(--bg2);border:3px solid var(--border);position:relative;display:flex;align-items:center;justify-content:center;font-size:3.8rem;box-shadow:var(--shadow);}
+.a-photo::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(14,165,233,.3);animation:ringPulse 2.5s ease-in-out infinite;}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.4;}50%{transform:scale(1.07);opacity:.1;}}
+.a-langs{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;}
+.lang-b{padding:.22rem .65rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-size:.68rem;font-weight:700;color:var(--muted);}
+.learn-w{margin-top:1.4rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:10px;border-left:3px solid var(--accent);box-shadow:var(--shadow);}
+.learn-tt{font-size:.6rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.6rem;}
+.learn-item{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:.78rem;color:var(--muted);}
+.a-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;font-size:.96rem;}
+.a-text p strong{color:var(--text);font-weight:700;}
+.a-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.stat-c{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem 1.3rem;transition:all .3s;box-shadow:var(--shadow);}
+.stat-c:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.stat-n{font-size:2.1rem;font-weight:900;color:var(--accent);line-height:1;margin-bottom:.3rem;}
+.stat-l{font-size:.76rem;color:var(--muted);}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg2);}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem;}
+.skill-c{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.7rem;transition:all .3s;box-shadow:var(--shadow);}
+.skill-c:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.skill-ct{font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.skill-tag{padding:.35rem .75rem;background:var(--bg2);border:1px solid var(--border);border-radius:4px;font-size:.74rem;color:var(--text);transition:all .22s;cursor:none;}
+.skill-tag:hover{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+.skill-bars{display:flex;flex-direction:column;gap:.95rem;}
+.sb-hd{display:flex;justify-content:space-between;margin-bottom:.35rem;}
+.sb-name{font-size:.76rem;font-weight:700;color:var(--text);}
+.sb-pct{font-size:.7rem;font-weight:700;color:var(--accent);}
+.sb-track{height:5px;background:rgba(14,165,233,.1);border-radius:3px;overflow:hidden;}
+.sb-fill{height:100%;background:linear-gradient(to right,var(--accent),var(--gold));border-radius:3px;width:0%;transition:width 1.4s cubic-bezier(.22,1,.36,1);}
+
+/* ── CERTS ── */
+#certifications{background:var(--bg);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;}
+.cert-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:all .3s;box-shadow:var(--shadow);}
+.cert-c:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.cert-ic{font-size:1.7rem;width:42px;height:42px;background:var(--accent-glow);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cert-n{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:.22rem;}
+.cert-i{font-size:.7rem;color:var(--accent);font-weight:700;margin-bottom:.18rem;}
+.cert-y{font-size:.65rem;color:var(--muted);}
+.cert-b{display:inline-block;margin-top:.35rem;padding:.15rem .5rem;background:var(--accent-glow);border:1px solid var(--border);border-radius:8px;font-size:.58rem;font-weight:700;color:var(--accent);}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg2);}
+.edu-list{display:flex;flex-direction:column;gap:1.2rem;}
+.edu-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1.8rem;display:flex;align-items:center;gap:2rem;transition:all .3s;box-shadow:var(--shadow);}
+.edu-c:hover{border-color:var(--accent);transform:translateX(5px);box-shadow:var(--shadow-lg);}
+.edu-ic{font-size:1.9rem;flex-shrink:0;}
+.edu-deg{font-size:.97rem;font-weight:700;color:var(--text);margin-bottom:.22rem;}
+.edu-sch{font-size:.8rem;color:var(--accent);font-weight:700;margin-bottom:.18rem;}
+.edu-yr{font-size:.7rem;color:var(--muted);}
+
+/* ── PROCESS ── */
+#process{background:var(--bg);}
+.proc-steps{display:flex;gap:0;position:relative;}
+.proc-steps::before{content:'';position:absolute;top:2.2rem;left:2.5rem;right:2.5rem;height:1px;background:linear-gradient(to right,var(--accent),rgba(14,165,233,.1));z-index:0;}
+.proc-step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 .7rem;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;}
+.proc-step.vis{opacity:1;transform:translateY(0);}
+.step-n{width:46px;height:46px;border-radius:50%;background:var(--card);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:1rem;position:relative;z-index:1;transition:all .3s;box-shadow:var(--shadow);}
+.proc-step:hover .step-n{background:var(--accent);transform:scale(1.18);box-shadow:0 0 20px rgba(14,165,233,.3);}
+.step-tt{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.4rem;}
+.step-d{font-size:.74rem;color:var(--muted);line-height:1.6;}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2);}
+.timeline{position:relative;padding-left:3.2rem;}
+.timeline::before{content:'';position:absolute;left:10px;top:12px;bottom:12px;width:2px;
+  background:linear-gradient(to bottom,var(--accent) 0%,rgba(30,58,138,0.3) 70%,rgba(30,58,138,0.05) 100%);
+  transform-origin:top;transform:scaleY(0);transition:transform 1.6s cubic-bezier(0.22,1,0.36,1);}
+.timeline.line-vis::before{transform:scaleY(1);}
+.tl-item{position:relative;padding-bottom:3rem;padding-left:2rem;opacity:0;transform:translateX(-14px);transition:opacity .6s,transform .6s;}
+.tl-item.vis{opacity:1;transform:translateX(0);}
+.tl-dot{position:absolute;left:-1.62rem;top:7px;width:16px;height:16px;border-radius:50%;background:var(--card);border:2.5px solid var(--accent);box-shadow:0 0 0 4px rgba(30,58,138,0.09),0 2px 8px rgba(30,58,138,0.18);}
+.tl-dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);}
+.tl-item:last-child .tl-dot{border-color:rgba(30,58,138,0.3);}
+.tl-item:last-child .tl-dot::after{background:rgba(30,58,138,0.3);}
+.tl-per{font-size:.63rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.38rem;}
+
+.tl-role{font-size:1.25rem;font-weight:900;margin-bottom:.22rem;color:var(--text);}
+.tl-co{font-size:.8rem;color:var(--gold);margin-bottom:.85rem;font-weight:700;}
+.tl-desc{color:var(--muted);font-size:.86rem;line-height:1.8;}
+.tl-desc li{margin-bottom:.32rem;list-style:none;padding-left:1rem;position:relative;}
+.tl-desc li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.7rem;top:2px;}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg);}
+.proj-filters{display:flex;gap:.55rem;margin-bottom:1.6rem;flex-wrap:wrap;}
+.f-btn{padding:.35rem .9rem;background:var(--card);border:1px solid var(--border);border-radius:20px;font-size:.68rem;font-weight:700;color:var(--muted);cursor:none;transition:all .25s;box-shadow:0 1px 4px rgba(15,23,42,.05);}
+.f-btn.active,.f-btn:hover{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+.proj-car{display:flex;gap:1.4rem;overflow-x:auto;padding:1rem 0 2rem;scrollbar-width:thin;scrollbar-color:var(--border) transparent;scroll-snap-type:x mandatory;}
+.proj-car::-webkit-scrollbar{height:4px;}
+.proj-car::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* 3D TILT PROJECT CARDS */
+.proj-c{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.9rem;min-width:300px;max-width:300px;position:relative;overflow:hidden;transition:border-color .3s;cursor:none;scroll-snap-align:start;transform-style:preserve-3d;will-change:transform;box-shadow:var(--shadow);}
+.proj-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.proj-c .glare{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 60%);pointer-events:none;opacity:0;transition:opacity .3s;border-radius:14px;}
+/* Depth layers for 3D parallax */
+.proj-c .proj-layer-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,165,233,.03),rgba(245,158,11,.02));transform:translateZ(-8px);border-radius:14px;}
+.proj-c:hover{border-color:var(--accent);}
+.proj-c:hover::before{transform:scaleX(1);}
+.proj-c:hover .glare{opacity:1;}
+.proj-num{font-size:.6rem;font-weight:700;color:var(--accent);letter-spacing:.15em;margin-bottom:.85rem;transform:translateZ(6px);}
+.proj-tt{font-size:1.05rem;font-weight:900;margin-bottom:.65rem;line-height:1.3;color:var(--text);transform:translateZ(10px);}
+.proj-d{font-size:.8rem;color:var(--muted);line-height:1.75;margin-bottom:1rem;transform:translateZ(4px);}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem;transform:translateZ(8px);}
+.proj-tag{padding:.2rem .6rem;background:var(--accent-glow);border:1px solid var(--border);border-radius:3px;font-size:.6rem;font-weight:700;color:var(--accent);}
+.proj-hint{font-size:.6rem;color:var(--muted);transition:color .3s;}
+.proj-c:hover .proj-hint{color:var(--accent);}
+.car-hint{font-size:.65rem;color:var(--muted);text-align:center;margin-top:.4rem;}
+
+/* MODALS */
+.modal-ov{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.modal-ov.open{display:flex;}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:640px;width:90%;max-height:84vh;overflow-y:auto;padding:2.4rem;position:relative;box-shadow:var(--shadow-lg);animation:modalIn .35s cubic-bezier(.22,1,.36,1);}
+@keyframes modalIn{from{transform:scale(.9) translateY(20px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.modal-x{position:absolute;top:1.1rem;right:1.1rem;background:var(--bg2);border:1px solid var(--border);border-radius:50%;width:30px;height:30px;color:var(--muted);font-size:.9rem;cursor:none;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.modal-x:hover{border-color:var(--accent);color:var(--accent);}
+.modal-tag{font-size:.6rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.65rem;}
+.modal-tt{font-size:1.6rem;font-weight:900;margin-bottom:1.4rem;color:var(--text);}
+.modal-meta{display:flex;gap:.7rem;margin-bottom:1.3rem;flex-wrap:wrap;}
+.modal-mi{font-size:.68rem;font-weight:700;color:var(--muted);background:var(--bg2);padding:.25rem .7rem;border-radius:10px;}
+.modal-sec{margin-bottom:1.3rem;}
+.modal-sec h4{font-size:.65rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.55rem;}
+.modal-sec p,.modal-sec li{font-size:.86rem;color:var(--muted);line-height:1.8;}
+.modal-sec ul{padding-left:1.1rem;}
+.modal-sec li{margin-bottom:.3rem;}
+.modal-res{padding:1rem 1.1rem;background:var(--accent-glow);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.85rem;color:var(--text);line-height:1.7;}
+
+/* ── INSIGHTS ── */
+#insights{background:var(--bg2);}
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.ins-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;transition:all .3s;cursor:none;box-shadow:var(--shadow);}
+.ins-c:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.ins-meta{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem;}
+.ins-cat{font-size:.6rem;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;background:var(--accent-glow);border:1px solid var(--border);padding:.16rem .5rem;border-radius:8px;}
+.ins-read{font-size:.6rem;color:var(--muted);}
+.ins-tt{font-size:.94rem;font-weight:700;color:var(--text);margin-bottom:.6rem;line-height:1.4;}
+.ins-ex{font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:.85rem;}
+.ins-ft{display:flex;justify-content:space-between;align-items:center;}
+.ins-date{font-size:.65rem;color:var(--muted);}
+.ins-link{font-size:.68rem;font-weight:700;color:var(--accent);text-decoration:none;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--bg);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.testi-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.7rem;transition:all .3s;box-shadow:var(--shadow);}
+.testi-c:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.testi-q{font-size:2.4rem;color:var(--accent);opacity:.2;line-height:1;margin-bottom:.2rem;}
+.testi-stars{font-size:.7rem;color:var(--gold);margin-bottom:.65rem;}
+.testi-txt{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:1.3rem;font-style:italic;}
+.testi-au{display:flex;align-items:center;gap:.7rem;}
+.testi-av{width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.testi-nm{font-size:.78rem;font-weight:700;color:var(--text);}
+.testi-rl{font-size:.68rem;color:var(--muted);}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg2);}
+.con-inner{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start;}
+.con-info p{color:var(--muted);line-height:1.8;margin-bottom:1.7rem;font-size:.95rem;}
+.con-links{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.7rem;}
+.con-link{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--text);font-size:.86rem;padding:.85rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:8px;transition:all .3s;box-shadow:var(--shadow);}
+.con-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(5px);box-shadow:var(--shadow-lg);}
+.con-link-ic{font-size:1rem;width:1.3rem;text-align:center;}
+.cal-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;text-align:center;box-shadow:var(--shadow);}
+.cal-box p{font-size:.8rem;color:var(--muted);margin-bottom:1rem;line-height:1.6;}
+.con-form{display:flex;flex-direction:column;gap:1rem;}
+.fg{display:flex;flex-direction:column;gap:.4rem;}
+.fg label{font-size:.63rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;}
+.fg input,.fg textarea{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.82rem 1rem;color:var(--text);font-family:'Lato',sans-serif;font-size:.86rem;outline:none;transition:border-color .3s;width:100%;box-shadow:0 1px 4px rgba(15,23,42,.04);}
+.fg input:focus,.fg textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.08);}
+.fg textarea{resize:vertical;min-height:105px;}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted);}
+
+/* ── HIRE ME ── */
+#hire-me{position:fixed;bottom:2rem;right:2rem;z-index:300;display:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:.65rem 1.3rem;border-radius:30px;text-decoration:none;box-shadow:0 4px 20px rgba(14,165,233,.35);cursor:none;}
+#hire-me:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 28px rgba(14,165,233,.45);}
+
+/* ── FOOTER ── */
+footer{background:var(--card);border-top:1px solid var(--border);padding:1.7rem 4rem 1.7rem calc(4rem + 66px);display:flex;justify-content:space-between;align-items:center;}
+.ft-name{font-size:.68rem;font-weight:700;color:var(--muted);}
+.ft-copy{font-size:.7rem;color:var(--muted);}
+.ft-top{font-size:.68rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;cursor:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:1100px){.hr{display:none;}#hero{grid-template-columns:1fr;}.about-grid{grid-template-columns:auto 1fr;}.a-stats{display:none;}.skills-layout{grid-template-columns:1fr;}.imp-inner{grid-template-columns:repeat(2,1fr);}#sb{display:none;}#main{margin-left:0;}}
+@media(max-width:700px){section{padding:4rem 1.5rem;}#hero{padding:5rem 1.5rem 3rem;}.con-inner{grid-template-columns:1fr;gap:2rem;}.proc-steps{flex-direction:column;gap:2rem;}.proc-steps::before{display:none;}.skills-grid{grid-template-columns:1fr;}.imp-inner{grid-template-columns:1fr 1fr;}footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem;}}
+
+/* ═══════════════════════════════════════════
+   HERO — FULL NEW DESIGN
+═══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:5rem 4rem 4rem;
+  position:relative;
+  overflow:hidden;
+  gap:3rem;
+  background:linear-gradient(135deg,#060c1a 0%,#0a0f1e 50%,#0d1528 100%);
+}
+
+/* Canvas fills full hero */
+#hero-anim{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0.55;}
+
+/* Decorative soft blobs */
+.h-deco{position:absolute;border-radius:50%;pointer-events:none;filter:blur(72px);}
+.h-deco1{width:480px;height:480px;background:rgba(77,184,232,0.07);top:-120px;right:-80px;animation:blobDrift1 16s ease-in-out infinite;}
+.h-deco2{width:320px;height:320px;background:rgba(240,192,112,0.06);bottom:-60px;left:-40px;animation:blobDrift2 12s ease-in-out infinite;}
+.h-deco3{width:200px;height:200px;background:rgba(61,214,140,0.05);top:30%;left:40%;animation:blobDrift3 18s ease-in-out infinite;}
+@keyframes blobDrift1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-30px,25px) scale(1.06);}}
+@keyframes blobDrift2{0%,100%{transform:translate(0,0);}40%{transform:translate(20px,-18px) scale(0.94);}80%{transform:translate(-12px,14px);}}
+@keyframes blobDrift3{0%,100%{transform:translate(0,0);}60%{transform:translate(-22px,16px) scale(1.04);}}
+
+/* Vertical grid lines */
+.h-grid-lines{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;padding:0 4rem;z-index:0;}
+.h-grid-lines span{width:1px;background:linear-gradient(to bottom,transparent,rgba(77,184,232,0.07) 30%,rgba(77,184,232,0.07) 70%,transparent);animation:gridFade 3s ease forwards;opacity:0;}
+.h-grid-lines span:nth-child(1){animation-delay:0.1s;}
+.h-grid-lines span:nth-child(2){animation-delay:0.25s;}
+.h-grid-lines span:nth-child(3){animation-delay:0.4s;}
+.h-grid-lines span:nth-child(4){animation-delay:0.55s;}
+.h-grid-lines span:nth-child(5){animation-delay:0.7s;}
+@keyframes gridFade{to{opacity:1;}}
+
+/* Eyebrow label */
+.h-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem;opacity:0;animation:fadeUp .6s .3s forwards;}
+.h-eyebrow-line{flex:0 0 24px;height:1.5px;background:var(--accent);border-radius:2px;animation:lineGrow .8s .8s both;transform-origin:left;transform:scaleX(0);}
+@keyframes lineGrow{to{transform:scaleX(1);}}
+.h-eyebrow-txt{
+  font-size:.7rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;white-space:nowrap;
+  position:relative;padding:.3rem .9rem;border-radius:20px;
+  background:rgba(77,184,232,0.1);
+  border:1px solid rgba(77,184,232,0.25);
+  color:var(--accent);
+  overflow:hidden;
+}
+.h-eyebrow-txt::before{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(77,184,232,0.3),transparent);
+  animation:eyebrowShimmer 2.5s 1.2s infinite;
+}
+@keyframes eyebrowShimmer{0%{left:-100%;}100%{left:200%;}}
+
+/* Stat row */
+.h-stats-row{display:flex;align-items:center;gap:1.2rem;margin-top:1.6rem;opacity:0;animation:fadeUp .7s 1.9s forwards;}
+.h-stat{display:flex;flex-direction:column;align-items:center;gap:.15rem;}
+.h-stat-n{font-size:1.3rem;font-weight:900;color:var(--accent);line-height:1;}
+.h-stat-l{font-size:.6rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.h-stat-div{width:1px;height:28px;background:var(--border);}
+
+/* Ensure hl content is above canvas */
+.hl{position:relative;z-index:5;}
+.hr{position:relative;z-index:5;opacity:0;animation:fadeUp 1s .9s forwards;}
+
+/* h-scroll indicator */
+.h-scroll{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.6rem;font-weight:700;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;animation:bounceY 2.2s 2s infinite;}
+.h-scroll::after{content:'';width:1px;height:34px;background:linear-gradient(to bottom,var(--accent),transparent);}
+@keyframes bounceY{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+</style>
+</head>
+<body>
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div id="sp"></div>
+<a href="#contact" id="hire-me">💼 Hire Me</a>
+
+<!-- LOADER -->
+<div id="loader">
+  <svg id="lsvg" viewBox="0 0 120 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path id="lpath" d="M8 42 L8 8 L22 28 L36 8 L36 42 M50 8 L50 42 M50 25 L62 25 M50 8 L66 8 M50 42 L66 42 M80 42 L80 8 L112 8 L112 25 L80 25 L112 42" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div id="lbar"><div id="lfill"></div></div>
+</div>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="t-track">
+    <div class="t-item">✅ <span>5+ Years</span> Product Experience</div>
+    <div class="t-item">⚡ <span>SynesisIT</span> · SSL Wireless · Chorki</div>
+    <div class="t-item">🏆 <span>Agile Scrum Master</span> Certified</div>
+    <div class="t-item">📍 Based in <span>Dhaka, Bangladesh</span></div>
+    <div class="t-item">🌍 Open to <span>Remote Opportunities</span></div>
+    <div class="t-item">🎓 <span>BRAC University</span> · BSc &amp; MSc CSE</div>
+    <div class="t-item">🚀 <span>Product Strategy</span> · UX · Data Analysis</div>
+    <div class="t-item">✅ <span>5+ Years</span> Product Experience</div>
+    <div class="t-item">⚡ <span>SynesisIT</span> · SSL Wireless · Chorki</div>
+    <div class="t-item">🏆 <span>Agile Scrum Master</span> Certified</div>
+    <div class="t-item">📍 Based in <span>Dhaka, Bangladesh</span></div>
+    <div class="t-item">🌍 Open to <span>Remote Opportunities</span></div>
+    <div class="t-item">🎓 <span>BRAC University</span> · BSc &amp; MSc CSE</div>
+    <div class="t-item">🚀 <span>Product Strategy</span> · UX · Data Analysis</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<nav id="sb">
+  <div class="sb-logo">MS</div>
+  <a href="#hero" class="sb-a active"><span class="sb-ic">🏠</span><span class="sb-lb">Home</span></a>
+  <a href="#about" class="sb-a"><span class="sb-ic">👤</span><span class="sb-lb">About</span></a>
+  <a href="#skills" class="sb-a"><span class="sb-ic">⚡</span><span class="sb-lb">Skills</span></a>
+  <a href="#certifications" class="sb-a"><span class="sb-ic">🏅</span><span class="sb-lb">Certs</span></a>
+  <a href="#process" class="sb-a"><span class="sb-ic">🔄</span><span class="sb-lb">Process</span></a>
+  <a href="#experience" class="sb-a"><span class="sb-ic">💼</span><span class="sb-lb">Experience</span></a>
+  <a href="#projects" class="sb-a"><span class="sb-ic">📁</span><span class="sb-lb">Projects</span></a>
+  <a href="#insights" class="sb-a"><span class="sb-ic">✍️</span><span class="sb-lb">Insights</span></a>
+  <a href="#contact" class="sb-a"><span class="sb-ic">📬</span><span class="sb-lb">Contact</span></a>
+  <div class="sb-btm">
+    <button class="sb-theme" id="themeBtn">🌙</button>
+    <a href="#" class="sb-cv">CV ↓</a>
+  </div>
+</nav>
+
+<div id="main">
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Full-screen canvas animation -->
+  <canvas id="hero-anim"></canvas>
+
+  <!-- Floating decorative elements -->
+  <div class="h-deco h-deco1"></div>
+  <div class="h-deco h-deco2"></div>
+  <div class="h-deco h-deco3"></div>
+  <div class="h-grid-lines">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- LEFT CONTENT -->
+  <div class="hl">
+    <div class="h-eyebrow">
+      <span class="h-eyebrow-line"></span>
+      <span class="h-eyebrow-txt">Product Management Specialist</span>
+      <span class="h-eyebrow-line"></span>
+    </div>
+
+    <h1 class="h-name">
+      <span class="word"><span class="wi first">Mirza</span></span>
+      <span class="word"><span class="wi last">Sakib</span></span>
+    </h1>
+
+    <p class="h-desc">Translating customer insights and requirements into innovative digital concepts. Driving process automation and system optimization for impactful service delivery.</p>
+
+    <div class="h-roles"><span class="h-rl">~/</span><span class="h-typed" id="typed"></span></div>
+
+    <div class="h-cta">
+      <a href="#projects" class="btn btn-p" id="btn-p">View My Work</a>
+      <a href="#contact" class="btn btn-o" id="btn-o">Get in Touch</a>
+      <a href="#" class="btn btn-g">Download CV ↓</a>
+    </div>
+
+    <!-- Floating stat pills -->
+    <div class="h-stats-row">
+      <div class="h-stat"><span class="h-stat-n">25+</span><span class="h-stat-l">Projects</span></div>
+      <div class="h-stat-div"></div>
+      <div class="h-stat"><span class="h-stat-n">5+</span><span class="h-stat-l">Years</span></div>
+      <div class="h-stat-div"></div>
+      <div class="h-stat"><span class="h-stat-n">4</span><span class="h-stat-l">Companies</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Dashboard -->
+  <div class="hr">
+    <div class="dash">
+      <div class="dash-pulse"></div>
+      <div class="dash-hd">
+        <span class="dash-tt">📊 Product Performance Dashboard</span>
+        <div class="dash-dots"><div class="dash-dot"></div><div class="dash-dot"></div><div class="dash-dot"></div></div>
+      </div>
+      <div class="dash-kpis">
+        <div class="kpi"><div class="kpi-l">Projects Delivered</div><div class="kpi-v" id="kpi1">0</div><div class="kpi-c">↑ All time</div></div>
+        <div class="kpi"><div class="kpi-l">Satisfaction Rate</div><div class="kpi-v" id="kpi2">0%</div><div class="kpi-c">↑ Client feedback</div></div>
+        <div class="kpi"><div class="kpi-l">Years Experience</div><div class="kpi-v" id="kpi3">0+</div><div class="kpi-c">↑ Cross-industry</div></div>
+        <div class="kpi"><div class="kpi-l">Companies</div><div class="kpi-v" id="kpi4">0</div><div class="kpi-c">↑ Tech &amp; OTT</div></div>
+      </div>
+      <div class="dash-row">
+        <div class="dash-bc">
+          <div class="bar-tt">Deliverables by Year</div>
+          <div class="bars-3d">
+            <div class="bar-3d-w"><div class="bar-3d" data-l="2022" style="height:38%"><div class="bar-3d-top"></div><div class="bar-3d-side"></div></div></div>
+            <div class="bar-3d-w"><div class="bar-3d" data-l="2023" style="height:62%"><div class="bar-3d-top"></div><div class="bar-3d-side"></div></div></div>
+            <div class="bar-3d-w"><div class="bar-3d" data-l="2024" style="height:82%"><div class="bar-3d-top"></div><div class="bar-3d-side"></div></div></div>
+            <div class="bar-3d-w"><div class="bar-3d" data-l="2025" style="height:94%"><div class="bar-3d-top"></div><div class="bar-3d-side"></div></div></div>
+            <div class="bar-3d-w"><div class="bar-3d" data-l="2026" style="height:100%"><div class="bar-3d-top"></div><div class="bar-3d-side"></div></div></div>
+          </div>
+        </div>
+        <div class="dash-donut">
+          <div class="donut-tt">Product Mix</div>
+          <div class="donut-w">
+            <svg width="68" height="68" viewBox="0 0 68 68">
+              <circle cx="34" cy="34" r="27" fill="none" stroke="rgba(30,58,138,0.08)" stroke-width="10"/>
+              <circle cx="34" cy="34" r="27" fill="none" stroke="#1e3a8a" stroke-width="10" stroke-dasharray="100 70" stroke-dashoffset="0" stroke-linecap="round"/>
+              <circle cx="34" cy="34" r="27" fill="none" stroke="#f59e0b" stroke-width="10" stroke-dasharray="42 128" stroke-dashoffset="-100" stroke-linecap="round"/>
+              <circle cx="34" cy="34" r="27" fill="none" stroke="#10b981" stroke-width="10" stroke-dasharray="28 142" stroke-dashoffset="-142" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-c">60%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-scroll">Scroll</div>
+</section>
+<!-- IMPACT -->
+<div id="impact" class="fis">
+  <div class="imp-inner">
+    <div class="imp-item"><div class="imp-num" data-target="5" data-sfx="+">0+</div><div class="imp-lbl">Years of product<br>management experience</div><div class="imp-div"></div></div>
+    <div class="imp-item"><div class="imp-num" data-target="25" data-sfx="+">0+</div><div class="imp-lbl">Digital products<br>&amp; campaigns delivered</div><div class="imp-div"></div></div>
+    <div class="imp-item"><div class="imp-num" data-target="3" data-sfx="">0</div><div class="imp-lbl">Companies across<br>tech &amp; OTT sectors</div><div class="imp-div"></div></div>
+    <div class="imp-item"><div class="imp-num" data-target="3" data-sfx="">0</div><div class="imp-lbl">Professional<br>certifications</div></div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div id="tools">
+  <div class="tools-lbl">Trusted Tools &amp; Platforms</div>
+  <div class="tools-wrap">
+    <div class="tools-track">
+      <div class="t-chip">📋 Jira</div><div class="t-chip">📄 Confluence</div><div class="t-chip">🗄️ SQL</div><div class="t-chip">📊 Power BI</div><div class="t-chip">📈 Tableau</div><div class="t-chip">🔷 MS Visio</div><div class="t-chip">🟩 Excel</div><div class="t-chip">📑 SharePoint</div><div class="t-chip">🤝 Miro</div><div class="t-chip">📐 Figma</div><div class="t-chip">🗂️ Trello</div><div class="t-chip">🔔 Slack</div><div class="t-chip">📦 Notion</div><div class="t-chip">🧪 Postman</div><div class="t-chip">📝 Lucidchart</div><div class="t-chip">📌 Monday.com</div><div class="t-chip">🔗 Azure DevOps</div><div class="t-chip">☁️ Microsoft 365</div><div class="t-chip">🎯 Asana</div><div class="t-chip">🧮 Google Analytics</div><div class="t-chip">📉 Mixpanel</div><div class="t-chip">🗃️ Airtable</div><div class="t-chip">🔍 Hotjar</div><div class="t-chip">🤖 ChatGPT</div><div class="t-chip">🧠 Claude AI</div><div class="t-chip">✨ Gemini</div><div class="t-chip">🎨 Midjourney</div><div class="t-chip">🔮 GitHub Copilot</div><div class="t-chip">📖 Notion AI</div><div class="t-chip">🔑 Perplexity AI</div><div class="t-chip">🛠️ Make (Integromat)</div>
+      <div class="t-chip">📋 Jira</div><div class="t-chip">📄 Confluence</div><div class="t-chip">🗄️ SQL</div><div class="t-chip">📊 Power BI</div><div class="t-chip">📈 Tableau</div><div class="t-chip">🔷 MS Visio</div><div class="t-chip">🟩 Excel</div><div class="t-chip">📑 SharePoint</div><div class="t-chip">🤝 Miro</div><div class="t-chip">📐 Figma</div><div class="t-chip">🗂️ Trello</div><div class="t-chip">🔔 Slack</div><div class="t-chip">📦 Notion</div><div class="t-chip">🧪 Postman</div><div class="t-chip">📝 Lucidchart</div><div class="t-chip">📌 Monday.com</div><div class="t-chip">🔗 Azure DevOps</div><div class="t-chip">☁️ Microsoft 365</div><div class="t-chip">🎯 Asana</div><div class="t-chip">🧮 Google Analytics</div><div class="t-chip">📉 Mixpanel</div><div class="t-chip">🗃️ Airtable</div><div class="t-chip">🔍 Hotjar</div><div class="t-chip">🤖 ChatGPT</div><div class="t-chip">🧠 Claude AI</div><div class="t-chip">✨ Gemini</div><div class="t-chip">🎨 Midjourney</div><div class="t-chip">🔮 GitHub Copilot</div><div class="t-chip">📖 Notion AI</div><div class="t-chip">🔑 Perplexity AI</div><div class="t-chip">🛠️ Make (Integromat)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fis">
+  <div class="sec-lbl">01 — About</div>
+  <h2 class="sec-tt">Who I Am</h2>
+  <div class="about-grid">
+    <div class="a-photo-w">
+      <div class="a-photo" style="overflow:hidden;padding:0;background:none;">
+  <img src="data:image/jpeg;base64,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" alt="Mirza Sakib" style="width:100%;height:100%;object-fit:cover;object-position:center center;border-radius:50%;display:block;"/>
+</div>
+      <div class="a-langs"><span class="lang-b">🇧🇩 Bengali</span><span class="lang-b">🇬🇧 English</span></div>
+      <div class="learn-w">
+        <div class="learn-tt">📚 Currently Learning</div>
+        <div class="learn-item">📖 The Data-Driven Organization</div>
+        <div class="learn-item">🎓 AI for Product Management</div>
+        <div class="learn-item">📜 MSc CSE — BRAC University</div>
+      </div>
+    </div>
+    <div class="a-text">
+      <p>I'm Mirza Sakib, a <strong>Product Management Specialist</strong> with <strong>5+ </strong> years of experience translating customer insights into innovative digital products and campaign strategies.</p>
+<p>Led the end-to-end<strong> requirement discovery</strong>, <strong>managing agile delivery</strong>, <strong>leveraging competitive analysis</strong> and <strong>UAT insights</strong> to accelerate releases and enhance product usability.</p>
+      <p>Currently at Synesis IT PLC, driving the digital product development of <strong><a href="https://www.convay.com" rel="noopener noreferrer" style="color: white; text-decoration: underline;">Convay</a></strong>, a unified communication platform, along with UAT and cross-functional execution, while previously at SSL Wireless. I’ve also worked across OTT (Chorki) and product analytics (Antopolis). Fluent in Bengali and English.</p>
+      <a href="#" class="btn btn-o" style="margin-top:.8rem;display:inline-block;">Download CV ↓</a>
+    </div>
+    <div class="a-stats">
+      <div class="stat-c"><div class="stat-n">5+</div><div class="stat-l">Years Experience</div></div>
+      <div class="stat-c"><div class="stat-n">25+</div><div class="stat-l">Projects Delivered</div></div>
+      <div class="stat-c"><div class="stat-n">3</div><div class="stat-l">Companies</div></div>
+      <div class="stat-c"><div class="stat-n">3.56</div><div class="stat-l">MSc CGPA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fis">
+  <div class="sec-lbl">02 — Skills &amp; Tools</div>
+  <h2 class="sec-tt">What I Bring</h2>
+  <div class="skills-layout">
+    <div>
+      <div class="skills-grid">
+        <div class="skill-c"><div class="skill-ct">📦 Product</div><div class="skill-tags"><span class="skill-tag">Product Management</span><span class="skill-tag">Product Strategy</span><span class="skill-tag">Roadmapping</span><span class="skill-tag">Feature Development</span></div></div>
+        <div class="skill-c"><div class="skill-ct">📋 Project</div><div class="skill-tags"><span class="skill-tag">Project Management</span><span class="skill-tag">Campaign Management</span><span class="skill-tag">Agile / Scrum</span><span class="skill-tag">UAT</span></div></div>
+        <div class="skill-c"><div class="skill-ct">📊 Data</div><div class="skill-tags"><span class="skill-tag">Data Analysis</span><span class="skill-tag">Power BI</span><span class="skill-tag">SQL</span><span class="skill-tag">Reporting</span></div></div>
+        <div class="skill-c"><div class="skill-ct">🤝 Business</div><div class="skill-tags"><span class="skill-tag">Strategic Dev</span><span class="skill-tag">User Experience</span><span class="skill-tag">Documentation</span><span class="skill-tag">Communication</span></div></div>
+      </div>
+      <div class="skill-bars" id="skillBars">
+        <div class="sb-item"><div class="sb-hd"><span class="sb-name">Product Management</span><span class="sb-pct">92%</span></div><div class="sb-track"><div class="sb-fill" data-pct="92"></div></div></div>
+        <div class="sb-item"><div class="sb-hd"><span class="sb-name">Campaign &amp; Project Management</span><span class="sb-pct">88%</span></div><div class="sb-track"><div class="sb-fill" data-pct="88"></div></div></div>
+        <div class="sb-item"><div class="sb-hd"><span class="sb-name">Data Analysis &amp; Reporting</span><span class="sb-pct">82%</span></div><div class="sb-track"><div class="sb-fill" data-pct="82"></div></div></div>
+        <div class="sb-item"><div class="sb-hd"><span class="sb-name">Strategic Business Development</span><span class="sb-pct">85%</span></div><div class="sb-track"><div class="sb-fill" data-pct="85"></div></div></div>
+        <div class="sb-item"><div class="sb-hd"><span class="sb-name">UX &amp; User Research</span><span class="sb-pct">78%</span></div><div class="sb-track"><div class="sb-fill" data-pct="78"></div></div></div>
+      </div>
+    </div>
+    <!-- 3D SKILL CUBE -->
+    <div class="cube-wrap">
+      <h3>Skill Cube</h3>
+      <div class="cube-scene">
+        <div class="cube">
+          <div class="cube-face face-front"><span class="cube-face-icon">📦</span><div class="cube-face-tt">Product</div><div class="cube-face-tags"><span class="cube-face-tag">Strategy</span><span class="cube-face-tag">Roadmap</span><span class="cube-face-tag">UAT</span></div></div>
+          <div class="cube-face face-back"><span class="cube-face-icon">📊</span><div class="cube-face-tt">Data</div><div class="cube-face-tags"><span class="cube-face-tag">Power BI</span><span class="cube-face-tag">SQL</span><span class="cube-face-tag">Analysis</span></div></div>
+          <div class="cube-face face-right"><span class="cube-face-icon">🔄</span><div class="cube-face-tt">Agile</div><div class="cube-face-tags"><span class="cube-face-tag">Scrum</span><span class="cube-face-tag">Sprints</span><span class="cube-face-tag">Jira</span></div></div>
+          <div class="cube-face face-left"><span class="cube-face-icon">🎨</span><div class="cube-face-tt">UX</div><div class="cube-face-tags"><span class="cube-face-tag">Figma</span><span class="cube-face-tag">Wireframes</span><span class="cube-face-tag">Journey</span></div></div>
+          <div class="cube-face face-top"><span class="cube-face-icon">💼</span><div class="cube-face-tt">Business</div><div class="cube-face-tags"><span class="cube-face-tag">Dev</span><span class="cube-face-tag">Pricing</span><span class="cube-face-tag">Vendors</span></div></div>
+          <div class="cube-face face-bottom"><span class="cube-face-icon">📝</span><div class="cube-face-tt">Docs</div><div class="cube-face-tags"><span class="cube-face-tag">SRS</span><span class="cube-face-tag">BRS</span><span class="cube-face-tag">FRS</span></div></div>
+        </div>
+      </div>
+      <div class="cube-controls">
+        <button class="cube-btn" onclick="showFace(0)">📦 Product</button>
+        <button class="cube-btn" onclick="showFace(1)">📊 Data</button>
+        <button class="cube-btn" onclick="showFace(2)">🔄 Agile</button>
+        <button class="cube-btn" onclick="showFace(3)">🎨 UX</button>
+        <button class="cube-btn" onclick="showFace(4)">💼 Business</button>
+        <button class="cube-btn" onclick="showFace(5)">📝 Docs</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="fis">
+  <div class="sec-lbl">03 — Certifications</div>
+  <h2 class="sec-tt">Professional Credentials</h2>
+  <div class="certs-grid">
+    <div class="cert-c"><div class="cert-ic">⚡</div><div><div class="cert-n">Agile Scrum Master</div><div class="cert-i">Scrum Certification</div><div class="cert-y">2024 · Completed</div><span class="cert-b">✓ Verified</span></div></div>
+    <div class="cert-c"><div class="cert-ic">🎨</div><div><div class="cert-n">Introduction to User Experience Design</div><div class="cert-i">UX Design Certification</div><div class="cert-y">2022 · Completed</div><span class="cert-b">✓ Verified</span></div></div>
+    <div class="cert-c"><div class="cert-ic">🐍</div><div><div class="cert-n">Introduction to Data Science in Python</div><div class="cert-i">Data Science Certification</div><div class="cert-y">2022 · Completed</div><span class="cert-b">✓ Verified</span></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="fis">
+  <div class="sec-lbl">04 — Education</div>
+  <h2 class="sec-tt">Academic Background</h2>
+  <div class="edu-list">
+    <div class="edu-c"><div class="edu-ic">🎓</div><div><div class="edu-deg">BSc. in Computer Science and Engineering</div><div class="edu-sch">BRAC University</div><div class="edu-yr">CGPA: 2.90 · 2017 – 2021</div></div></div>
+    <div class="edu-c"><div class="edu-ic">📚</div><div><div class="edu-deg">MSc. in Computer Science and Engineering</div><div class="edu-sch">BRAC University</div><div class="edu-yr">CGPA: 3.56 · 2024 – Present</div></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="fis">
+  <div class="sec-lbl">05 — My Process</div>
+  <h2 class="sec-tt">How I Work</h2>
+  <div class="proc-steps">
+    <div class="proc-step"><div class="step-n">🔍</div><div class="step-tt">Discovery</div><div class="step-d">Client briefs, market research, stakeholder alignment.</div></div>
+    <div class="proc-step"><div class="step-n">📋</div><div class="step-tt">Analysis</div><div class="step-d">Requirements validation, user stories, process diagrams.</div></div>
+    <div class="proc-step"><div class="step-n">📝</div><div class="step-tt">Documentation</div><div class="step-d">SRS, BRS, FRS, RTM, product requirement docs.</div></div>
+    <div class="proc-step"><div class="step-n">🤝</div><div class="step-tt">UAT</div><div class="step-d">User acceptance testing, client demos, sign-off.</div></div>
+    <div class="proc-step"><div class="step-n">🚀</div><div class="step-tt">Delivery</div><div class="step-d">Launch, performance tracking, iteration.</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fis">
+  <div class="sec-lbl">06 — Work Experience</div>
+  <h2 class="sec-tt">Career Journey</h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-per">January 2025 — Present</div><div class="tl-role">Business Analyst — UCT Product (Convay)</div><div class="tl-co">SynesisIT PLC</div><ul class="tl-desc"><li>Drove end-to-end requirement discovery for Convay — translating complex enterprise communication needs into precise product specs, user stories, and acceptance criteria, significantly accelerating feature delivery cycles across multiple sprints</li><li>Functioned as the strategic bridge between business, design, and engineering stakeholders — ensuring fully aligned, user-centric feature delivery from ideation through production with zero critical misalignment incidents</li><li>Owned complete Agile backlog lifecycle including grooming, prioritization, and sprint planning — consistently achieving on-time release targets and maximizing sprint velocity across product iterations</li><li>Conducted deep competitive benchmarking against Zoom, Google Meet, and MS Teams — directly influencing product roadmap priorities and carving clear differentiation strategies for Convay in the UCT market</li><li>Surfaced critical UX gaps through structured UAT and user feedback loops — driving high-impact improvements shipped to production that measurably boosted usability scores and user engagement across key features</li></ul></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-per">January 2024 — December 2024</div><div class="tl-role">Executive, Product &amp; Service Management</div><div class="tl-co">SSL Wireless</div><ul class="tl-desc"><li>Translate customer insights into innovative concepts &amp; develop customized solutions and campaign strategies using SSL Wireless's digital products</li><li>Design process flows and flowcharts; develop SRS, BRS, FRS, RTM, user manuals and project plans</li><li>Conduct comprehensive UAT on developed solutions and perform product demos to clients</li><li>Work cross-functionally with project management, design, engineering and service operations for seamless delivery</li></ul></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-per">September 2022 — December 2023</div><div class="tl-role">Executive, Product and Technology</div><div class="tl-co">Chorki | OTT Platform</div><ul class="tl-desc"><li>Innovate and develop product strategy, roadmap and new features; track campaign performance by identifying key metrics</li><li>Manage payment gateways, new implementations, and automation tools</li><li>Manage local-international vendors, partners and internal stakeholders; develop policies</li><li>Prepare customer service user journeys on new policies, campaigns, and FAQs</li></ul></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-per">January 2022 — August 2022</div><div class="tl-role">Junior Product Analyst</div><div class="tl-co">Antopolis Technology Limited</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fis">
+  <div class="sec-lbl">07 — Projects</div>
+  <h2 class="sec-tt">Selected Work</h2>
+  <div class="proj-filters">
+    <button class="f-btn active" data-f="all">All</button>
+    <button class="f-btn" data-f="product">Product</button>
+    <button class="f-btn" data-f="campaign">Campaign</button>
+    <button class="f-btn" data-f="data">Data</button>
+    <button class="f-btn" data-f="platform">Platform</button>
+  </div>
+  <div class="proj-car" id="projGrid">
+    <div class="proj-c" data-cats="product" onclick="openM('p0')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 01</div><div class="proj-tt">Convay — UCT Product</div><p class="proj-d">Led end-to-end product discovery and Agile delivery for Convay, translating complex requirements into high-impact features with consistent on-time releases.</p><div class="proj-tags"><span class="proj-tag">Product</span><span class="proj-tag">Agile</span><span class="proj-tag">UCT</span><span class="proj-tag">SynesisIT</span></div><div class="proj-hint">Click for details →</div></div>
+    <div class="proj-c" data-cats="campaign" onclick="openM('p1')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 02</div><div class="proj-tt">Chorki | OTT Platform</div><p class="proj-d">    Highly involved in feature development, campaigns, payment integrations, and automation, supporting cross-functional stakeholders and enhancing customer experience across platforms.
+</p>
+  <div class="proj-tags">
+    <span class="proj-tag">Product Management</span>
+    <span class="proj-tag">Growth</span>
+    <span class="proj-tag">OTT</span>
+  </div>
+  <div class="proj-hint">Click for details →</div>
+</div><div class="proj-c" data-cats="campaign" onclick="openM('p1')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 03</div><div class="proj-tt">MotulBD Loyalty Program Campaign</div><p class="proj-d">Led the product strategy and campaign execution for MotulBD's loyalty program — designing the user journey, reward mechanics and KPI tracking.</p><div class="proj-tags"><span class="proj-tag">Campaign</span><span class="proj-tag">Loyalty</span><span class="proj-tag">Strategy</span></div><div class="proj-hint">Click for details →</div></div>
+    <div class="proj-c" data-cats="campaign" onclick="openM('p2')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 04</div><div class="proj-tt">ULOL Petronas Safe Ride Campaign BD</div><p class="proj-d">Managed end-to-end product development and campaign rollout for Petronas Safe Ride initiative in Bangladesh market.</p><div class="proj-tags"><span class="proj-tag">Campaign</span><span class="proj-tag">Product</span><span class="proj-tag">Petronas</span></div><div class="proj-hint">Click for details →</div></div>
+    <div class="proj-c" data-cats="data" onclick="openM('p3')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 05</div><div class="proj-tt">SSL mVAS Telco Automated Reporting Panel for BTRC</div><p class="proj-d">Designed and delivered an automated reporting panel for BTRC — translating regulatory requirements into a functional product spec.</p><div class="proj-tags"><span class="proj-tag">Data</span><span class="proj-tag">Automation</span><span class="proj-tag">Telco</span></div><div class="proj-hint">Click for details →</div></div>
+    <div class="proj-c" data-cats="product" onclick="openM('p4')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 06</div><div class="proj-tt">Samsung India Automated SMS Disbursement</div><p class="proj-d">Built the product specification for Samsung India's automated SMS disbursement solution, including system architecture and API workflows.</p><div class="proj-tags"><span class="proj-tag">Product</span><span class="proj-tag">SMS</span><span class="proj-tag">Automation</span></div><div class="proj-hint">Click for details →</div></div>
+    <div class="proj-c" data-cats="platform" onclick="openM('p5')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 07</div><div class="proj-tt">Chorki International Payment System</div><p class="proj-d">Managed the international payment system integration for Chorki OTT platform — overseeing gateway implementation and user journey design.</p><div class="proj-tags"><span class="proj-tag">Platform</span><span class="proj-tag">Payments</span><span class="proj-tag">OTT</span></div><div class="proj-hint">Click for details →</div></div>
+    <div class="proj-c" data-cats="platform" onclick="openM('p6')"><div class="glare"></div><div class="proj-layer-bg"></div><div class="proj-num">Project / 08</div><div class="proj-tt">Digital Warranty &amp; Sales Tracking System</div><p class="proj-d">Developed requirements and product documentation for a digital warranty registration and sales tracking platform used by retail partners.</p><div class="proj-tags"><span class="proj-tag">Platform</span><span class="proj-tag">Warranty</span><span class="proj-tag">Tracking</span></div><div class="proj-hint">Click for details →</div></div>
+  </div>
+  <div class="car-hint">← Scroll to explore all projects →</div>
+</section>
+
+<!-- MODALS -->
+<div class="modal-ov" id="modal-p0"><div class="modal-box"><button class="modal-x" onclick="closeM('p0')">✕</button><div class="modal-tag">Project / 01</div><div class="modal-tt">Convay — UCT Product</div><div class="modal-meta"><span class="modal-mi">🏢 SynesisIT PLC</span><span class="modal-mi">🎯 Product</span><span class="modal-mi">📅 2025 — Present</span></div><div class="modal-sec"><h4>Overview</h4><p>Led end-to-end product discovery and Agile delivery for Convay — a Unified Communication &amp; Technology (UCT) product — translating complex enterprise requirements into high-impact features with consistent on-time releases.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Drove requirement discovery translating complex needs into clear specs, user stories, and acceptance criteria</li><li>Bridged business, design, and engineering for aligned user-centric delivery from ideation to production</li><li>Owned full Agile backlog — grooming, prioritization, and sprint planning for predictable releases</li><li>Conducted competitive analysis vs Zoom, Google Meet, MS Teams to shape roadmap and differentiation</li><li>Defined business rules and edge cases to strengthen product reliability and scalable performance</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Consistently achieved on-time feature releases with maximized sprint velocity and zero critical misalignment across stakeholders.</div></div></div></div>
+<div class="modal-ov" id="modal-p1"><div class="modal-box"><button class="modal-x" onclick="closeM('p1')">✕</button><div class="modal-tag">Project / 02</div><div class="modal-tt">MotulBD Loyalty Program Campaign</div><div class="modal-meta"><span class="modal-mi">🏢 SSL Wireless</span><span class="modal-mi">📋 Campaign</span></div><div class="modal-sec"><h4>Overview</h4><p>Led product strategy and campaign execution for MotulBD's loyalty program on SSL Wireless's platform — designing user journey, reward mechanics and performance KPIs.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Defined campaign mechanics and reward structure</li><li>Designed user journey and customer touchpoints</li><li>Created SRS, BRS and campaign documentation</li><li>Tracked performance metrics and success factors</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Successfully launched and managed the loyalty program campaign driving customer engagement.</div></div></div></div>
+<div class="modal-ov" id="modal-p2"><div class="modal-box"><button class="modal-x" onclick="closeM('p2')">✕</button><div class="modal-tag">Project / 03</div><div class="modal-tt">ULOL Petronas Safe Ride Campaign BD</div><div class="modal-meta"><span class="modal-mi">🏢 SSL Wireless</span><span class="modal-mi">📋 Campaign</span></div><div class="modal-sec"><h4>Overview</h4><p>Managed end-to-end product development and campaign rollout for Petronas Safe Ride initiative in Bangladesh — coordinating across internal teams and the client.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Translated client brief into product requirements</li><li>Coordinated engineering, design and service teams</li><li>Prepared FAQs, user journey documentation</li><li>Monitored campaign performance metrics</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Campaign launched successfully across Bangladesh market with measurable engagement results.</div></div></div></div>
+<div class="modal-ov" id="modal-p3"><div class="modal-box"><button class="modal-x" onclick="closeM('p3')">✕</button><div class="modal-tag">Project / 04</div><div class="modal-tt">SSL mVAS Telco Automated Reporting Panel for BTRC</div><div class="modal-meta"><span class="modal-mi">🏢 SSL Wireless</span><span class="modal-mi">📊 Data / Telco</span></div><div class="modal-sec"><h4>Overview</h4><p>Designed and delivered a regulatory automated reporting panel for BTRC — converting complex telco compliance requirements into a clean product specification.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Analyzed BTRC regulatory requirements</li><li>Designed automated data pipeline logic</li><li>Authored FRS and technical documentation</li><li>Coordinated UAT with stakeholders</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Automated reporting panel delivered on time, meeting all regulatory requirements for BTRC submission.</div></div></div></div>
+<div class="modal-ov" id="modal-p4"><div class="modal-box"><button class="modal-x" onclick="closeM('p4')">✕</button><div class="modal-tag">Project / 05</div><div class="modal-tt">Samsung India Automated SMS Disbursement</div><div class="modal-meta"><span class="modal-mi">🏢 SSL Wireless</span><span class="modal-mi">📱 Product</span></div><div class="modal-sec"><h4>Overview</h4><p>Built the product specification for Samsung India's automated SMS disbursement solution — covering system architecture, API workflows and delivery logic.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Mapped SMS disbursement workflow end-to-end</li><li>Authored SRS and API integration documentation</li><li>Designed failure handling and retry logic</li><li>Conducted product demo to Samsung stakeholders</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Solution approved by Samsung India and implemented successfully within project timeline.</div></div></div></div>
+<div class="modal-ov" id="modal-p5"><div class="modal-box"><button class="modal-x" onclick="closeM('p5')">✕</button><div class="modal-tag">Project / 06</div><div class="modal-tt">Chorki International Payment System</div><div class="modal-meta"><span class="modal-mi">🏢 Chorki</span><span class="modal-mi">💳 Platform</span></div><div class="modal-sec"><h4>Overview</h4><p>Managed international payment system integration for Chorki OTT platform — overseeing gateway implementation, security controls and user journey design.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Evaluated and onboarded international payment gateways</li><li>Designed international subscriber user journey</li><li>Managed security, access control and data integrations</li><li>Coordinated with local and international vendors</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Chorki successfully launched international payment capability enabling cross-border subscriptions.</div></div></div></div>
+<div class="modal-ov" id="modal-p6"><div class="modal-box"><button class="modal-x" onclick="closeM('p6')">✕</button><div class="modal-tag">Project / 07</div><div class="modal-tt">Digital Warranty &amp; Sales Tracking System</div><div class="modal-meta"><span class="modal-mi">🏢 Antopolis</span><span class="modal-mi">🔧 Platform</span></div><div class="modal-sec"><h4>Overview</h4><p>Developed requirements and product documentation for a digital warranty registration and sales tracking platform used by retail partners.</p></div><div class="modal-sec"><h4>Key Contributions</h4><ul><li>Gathered requirements from retail partner stakeholders</li><li>Designed warranty registration and tracking workflows</li><li>Developed user stories and system database design</li><li>Conducted UAT and authored user guidelines</li></ul></div><div class="modal-sec"><h4>Outcome</h4><div class="modal-res">✅ Platform adopted by retail partners with streamlined warranty management and sales tracking.</div></div></div></div>
+
+<!-- INSIGHTS -->
+<section id="insights" class="fis">
+  <div class="sec-lbl">08 — Insights &amp; Articles</div>
+  <h2 class="sec-tt">Thoughts on Product</h2>
+  <div class="ins-grid">
+    <div class="ins-c"><div class="ins-meta"><span class="ins-cat">Product</span><span class="ins-read">4 min read</span></div><div class="ins-tt">Why Product Requirements Fail Before Development Even Starts</div><p class="ins-ex">After working across telco, OTT and fintech products, I've found that 80% of development issues trace back to incomplete requirements and missing stakeholder sign-off.</p><div class="ins-ft"><span class="ins-date">January 2026</span><a href="https://www.linkedin.com/in/mirza-sakib-3791713b9/" target="_blank" class="ins-link">Read on LinkedIn →</a></div></div>
+    <div class="ins-c"><div class="ins-meta"><span class="ins-cat">Agile</span><span class="ins-read">5 min read</span></div><div class="ins-tt">Running UAT That Actually Works — A Product Manager's Guide</div><p class="ins-ex">User Acceptance Testing is often rushed or skipped. Here's how I structure UAT to catch real issues before clients do — saving time and reputation.</p><div class="ins-ft"><span class="ins-date">November 2025</span><a href="https://www.linkedin.com/in/mirza-sakib-3791713b9/" target="_blank" class="ins-link">Read on LinkedIn →</a></div></div>
+    <div class="ins-c"><div class="ins-meta"><span class="ins-cat">Strategy</span><span class="ins-read">6 min read</span></div><div class="ins-tt">From OTT to Telco — What Product Management Looks Like Across Industries</div><p class="ins-ex">Having worked at both Chorki and SSL Wireless, I've seen how different product culture is across OTT and telecom. Here's what I learned navigating both.</p><div class="ins-ft"><span class="ins-date">September 2025</span><a href="https://www.linkedin.com/in/mirza-sakib-3791713b9/" target="_blank" class="ins-link">Read on LinkedIn →</a></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="fis">
+  <div class="sec-lbl">09 — References</div>
+  <h2 class="sec-tt">Who Vouches for Me</h2>
+  <div class="testi-grid">
+    <div class="testi-c"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-txt">Mirza demonstrates strong product thinking and consistently delivers well-documented solutions that align with both client needs and business goals.</p><div class="testi-au"><div class="testi-av">👨‍💼</div><div><div class="testi-nm">Md. Nazmul Islam</div><div class="testi-rl">Deputy Manager, Business Development · SSL Wireless</div></div></div></div>
+    <div class="testi-c"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-txt">A reliable and detail-oriented analyst who brings both technical understanding and business acumen to every project he's involved in.</p><div class="testi-au"><div class="testi-av">🎓</div><div><div class="testi-nm">Dr. Muhammad Iqbal Hossain</div><div class="testi-rl">Associate Professor · BRAC University CSE</div></div></div></div>
+    <div class="testi-c"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-txt">Mirza's cross-functional collaboration skills and ability to manage complex stakeholder relationships makes him a strong asset to any product team.</p><div class="testi-au"><div class="testi-av">🧑‍💻</div><div><div class="testi-nm">Colleague at Chorki</div><div class="testi-rl">Product &amp; Technology Team</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fis">
+  <div class="sec-lbl">10 — Contact</div>
+  <h2 class="sec-tt">Let's Connect</h2>
+  <div class="con-inner">
+    <div class="con-info">
+      <p>Have a product challenge, collaboration idea, or want to discuss opportunities? I'd love to connect and explore how we can work together.</p>
+      <div class="con-links">
+        <a href="/cdn-cgi/l/email-protection#86e8e7fcebf3f5bfb0bec6e1ebe7efeaa8e5e9eb" class="con-link"><span class="con-link-ic">✉️</span><span class="__cf_email__" data-cfemail="345a554e5941470d020c745359555d581a575b59">[email&#160;protected]</span></a>
+        <a href="https://www.linkedin.com/in/mirza-sakib-3791713b9/" target="_blank" class="con-link"><span class="con-link-ic">💼</span>linkedin.com/in/mirza-sakib</a>
+        <a href="tel:+8801315551246" class="con-link"><span class="con-link-ic">📱</span>+880 1315 551 246</a>
+        <a href="#" class="con-link"><span class="con-link-ic">📍</span>Dhaka, Bangladesh</a>
+      </div>
+      <div class="cal-box">
+        <div class="sec-lbl" style="font-size:.6rem;margin-bottom:.6rem;">📅 Book a Meeting</div>
+        <p>Schedule a 30-minute discovery call at a time that works for you.</p>
+        <a href="https://calendly.com" target="_blank" class="btn btn-o" style="display:inline-block;">Book via Calendly →</a>
+      </div>
+    </div>
+    <div class="con-form">
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="John Doe"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="john@example.com"/></div>
+      <div class="fg"><label>Subject</label><input type="text" placeholder="Project, collaboration, opportunity..."/></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell me about your project or idea..."></textarea></div>
+      <button class="btn btn-p" style="align-self:flex-start;border:none;">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-name">Mirza Sakib — Product Management Specialist · Dhaka</div>
+  <div class="ft-copy">© 2026. All rights reserved.</div>
+  <a href="#hero" class="ft-top">Back to Top ↑</a>
+</footer>
+
+</div>
+
+<script>
+// ── LOADER ──
+function hideLoader(){var l=document.getElementById('loader');if(!l||l.dataset.done)return;l.dataset.done='1';l.classList.add('done');setTimeout(function(){l.style.display='none';},450);}
+window.addEventListener('load',hideLoader);
+setTimeout(hideLoader,1500);
+
+// ── CURSOR ──
+var dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+var cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;dot.style.left=cx+'px';dot.style.top=cy+'px';});
+(function animRing(){rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.proj-c,.skill-tag,.t-chip,.f-btn,.testi-c,.ins-c,.cert-c,.edu-c,.sb-a,.kpi').forEach(function(el){el.addEventListener('mouseenter',function(){document.body.classList.add('ch');});el.addEventListener('mouseleave',function(){document.body.classList.remove('ch');});});
+
+// ── WORD REVEAL ──
+setTimeout(function(){document.querySelectorAll('.h-name .wi').forEach(function(el,i){setTimeout(function(){el.classList.add('rev');},200+i*200);});},100);
+
+// ── 3D TILT HERO LEFT ──
+var hl=document.querySelector('.hl'),heroSec=document.getElementById('hero');
+if(hl&&heroSec){
+  heroSec.addEventListener('mousemove',function(e){var r=heroSec.getBoundingClientRect(),rx2=((e.clientY-r.top-r.height/2)/r.height)*4,ry2=((e.clientX-r.left-r.width/2)/r.width)*-4;hl.style.transform='rotateX('+rx2+'deg) rotateY('+ry2+'deg)';});
+  heroSec.addEventListener('mouseleave',function(){hl.style.transition='transform 0.6s ease';hl.style.transform='rotateX(0) rotateY(0)';});
+  heroSec.addEventListener('mouseenter',function(){hl.style.transition='transform 0.1s linear';});
+}
+
+// ── MAGNETIC BUTTONS ──
+function magBtn(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*0.18+'px,'+(e.clientY-r.top-r.height/2)*0.18+'px)';});el.addEventListener('mouseleave',function(){el.style.transition='transform 0.45s cubic-bezier(0.22,1,0.36,1)';el.style.transform='';});el.addEventListener('mouseenter',function(){el.style.transition='transform 0.1s linear';});}
+var bp=document.getElementById('btn-p'),bo=document.getElementById('btn-o');
+if(bp)magBtn(bp);if(bo)magBtn(bo);
+
+// ── 3D TILT CARDS WITH DEPTH ──
+function initTilts(){document.querySelectorAll('.proj-c').forEach(function(card){var glare=card.querySelector('.glare');card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,tx=(y-0.5)*20,ty=(x-0.5)*-20;card.style.transform='perspective(800px) rotateX('+tx+'deg) rotateY('+ty+'deg) scale(1.04)';if(glare){glare.style.background='radial-gradient(circle at '+x*100+'% '+y*100+'%,rgba(255,255,255,0.2),transparent 60%)';glare.style.opacity='1';}// parallax depth layers
+var num=card.querySelector('.proj-num'),tt=card.querySelector('.proj-tt'),tags=card.querySelector('.proj-tags');
+if(num)num.style.transform='translateZ(6px) translateX('+(x-0.5)*4+'px) translateY('+(y-0.5)*4+'px)';
+if(tt)tt.style.transform='translateZ(12px) translateX('+(x-0.5)*6+'px) translateY('+(y-0.5)*6+'px)';
+if(tags)tags.style.transform='translateZ(8px) translateX('+(x-0.5)*5+'px) translateY('+(y-0.5)*5+'px)';
+});card.addEventListener('mouseleave',function(){card.style.transition='transform 0.5s ease';card.style.transform='perspective(800px) rotateX(0) rotateY(0) scale(1)';if(glare)glare.style.opacity='0';var els=card.querySelectorAll('.proj-num,.proj-tt,.proj-tags');els.forEach(function(e){e.style.transform='';});setTimeout(function(){card.style.transition='';},500);});});}
+initTilts();
+
+// ═══════════════════════════════════════
+// HERO ANIMATION — dark particle network
+// Simple, robust, no errors
+// ═══════════════════════════════════════
+(function(){
+  var cv = document.getElementById('hero-anim');
+  if(!cv) return;
+  var ctx = cv.getContext('2d');
+
+  function resize(){
+    cv.style.width  = '100%';
+    cv.style.height = '100%';
+    cv.width  = cv.offsetWidth  || window.innerWidth;
+    cv.height = cv.offsetHeight || window.innerHeight;
+  }
+  // Defer resize until layout is done
+  setTimeout(resize, 100);
+  window.addEventListener('resize', resize);
+
+  var pts = [], N = 70;
+  var C = '77,184,232', G = '240,192,112';
+
+  function initPts(){
+    var W = cv.width, H = cv.height;
+    pts = [];
+    for(var i=0; i<N; i++){
+      pts.push({
+        x: Math.random()*W, y: Math.random()*H,
+        vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4,
+        r: .8+Math.random()*2,
+        a: .15+Math.random()*.35,
+        col: Math.random()<.1 ? G : C,
+        p: Math.random()*6.28, ps:.01+Math.random()*.01
+      });
+    }
+  }
+  setTimeout(initPts, 120);
+
+  var mx=-1,my=-1;
+  document.getElementById('hero').addEventListener('mousemove',function(e){
+    var r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top;
+  });
+  document.getElementById('hero').addEventListener('mouseleave',function(){ mx=-1; });
+
+  var wt=0;
+
+  function draw(){
+    requestAnimationFrame(draw);
+    var W=cv.width, H=cv.height;
+    if(!W||!H||!pts.length) return;
+    ctx.clearRect(0,0,W,H);
+
+    // Wave at bottom
+    [
+      {yf:.75,amp:16,f:.007,spd:.016,a:.06},
+      {yf:.83,amp:11,f:.010,spd:.022,a:.045},
+      {yf:.90,amp: 7,f:.014,spd:.030,a:.03}
+    ].forEach(function(l){
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=4){
+        var y=l.yf*H+Math.sin(x*l.f+wt*l.spd)*l.amp+Math.cos(x*l.f*1.7+wt*l.spd*1.4)*l.amp*.4;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+      ctx.fillStyle='rgba('+C+','+l.a+')';ctx.fill();
+    });
+
+    // Connections
+    for(var i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle='rgba('+C+','+(1-d/120)*.12+')';ctx.lineWidth=.6;ctx.stroke();
+        }
+      }
+    }
+
+    // Mouse glow
+    if(mx>0){
+      var g=ctx.createRadialGradient(mx,my,0,mx,my,110);
+      g.addColorStop(0,'rgba('+C+',0.09)');g.addColorStop(1,'rgba('+C+',0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(mx,my,110,0,Math.PI*2);ctx.fill();
+    }
+
+    // Particles
+    pts.forEach(function(p){
+      if(mx>0){
+        var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<90){p.vx+=(dx/d)*.055;p.vy+=(dy/d)*.055;}
+      }
+      p.x+=p.vx; p.y+=p.vy;
+      p.vx*=.992; p.vy*=.992;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      if(Math.abs(p.vx)<.05)p.vx+=(Math.random()-.5)*.05;
+      if(Math.abs(p.vy)<.05)p.vy+=(Math.random()-.5)*.05;
+      p.p+=p.ps;
+      var pulse=.5+.5*Math.sin(p.p);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*2.8+pulse*2.5,0,Math.PI*2);
+      ctx.fillStyle='rgba('+p.col+','+(p.a*.25*pulse)+')';ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba('+p.col+','+(p.a+.12*pulse)+')';ctx.fill();
+    });
+
+    wt+=.009;
+  }
+  draw();
+})();
+
+
+
+
+
+
+
+
+
+
+
+// ── TYPING ──
+var roles=['Product Management Specialist','UX Researcher','Digital Strategist','Agile Scrum Master','Campaign Manager','Tech Product Analyst'];
+var typedEl=document.getElementById('typed'),rIdx=0,cIdx=0,del=false;
+function typeLoop(){var cur=roles[rIdx];if(!del){typedEl.textContent=cur.slice(0,++cIdx);if(cIdx===cur.length){del=true;setTimeout(typeLoop,1900);return;}setTimeout(typeLoop,65);}else{typedEl.textContent=cur.slice(0,--cIdx);if(cIdx===0){del=false;rIdx=(rIdx+1)%roles.length;setTimeout(typeLoop,280);return;}setTimeout(typeLoop,35);}}
+setTimeout(typeLoop,2000);
+
+// ── CUBE CLICK CONTROL ──
+var cubeAutoRotate = true;
+var cubeTargetX = 0, cubeTargetY = 0;
+var cubeCurrentX = 0, cubeCurrentY = 0;
+var cubeEl = document.querySelector('.cube');
+var faceAngles = [
+  {x:0,   y:0},    // front  - Product
+  {x:0,   y:180},  // back   - Data
+  {x:0,   y:-90},  // right  - Agile
+  {x:0,   y:90},   // left   - UX
+  {x:-90, y:0},    // top    - Business
+  {x:90,  y:0}     // bottom - Docs
+];
+var currentFace = -1;
+
+function showFace(idx){
+  cubeAutoRotate = false;
+  currentFace = idx;
+  cubeTargetX = faceAngles[idx].x;
+  cubeTargetY = faceAngles[idx].y;
+  if(cubeEl) cubeEl.style.animation = 'none';
+  document.querySelectorAll('.cube-btn').forEach(function(b,i){b.classList.toggle('active', i===idx);});
+  animateCube();
+}
+
+var cubeAnimRunning = false;
+function animateCube(){
+  if(cubeAnimRunning) return;
+  cubeAnimRunning = true;
+  cubeCurrentX = cubeCurrentX||0; cubeCurrentY = cubeCurrentY||0;
+  function step(){
+    cubeCurrentX += (cubeTargetX - cubeCurrentX) * 0.1;
+    cubeCurrentY += (cubeTargetY - cubeCurrentY) * 0.1;
+    if(cubeEl) cubeEl.style.transform = 'rotateX('+cubeCurrentX+'deg) rotateY('+cubeCurrentY+'deg)';
+    if(Math.abs(cubeTargetX-cubeCurrentX)>0.2 || Math.abs(cubeTargetY-cubeCurrentY)>0.2){
+      requestAnimationFrame(step);
+    } else {
+      cubeCurrentX = cubeTargetX; cubeCurrentY = cubeTargetY;
+      if(cubeEl) cubeEl.style.transform = 'rotateX('+cubeCurrentX+'deg) rotateY('+cubeCurrentY+'deg)';
+      cubeAnimRunning = false;
+    }
+  }
+  step();
+}
+
+// Resume auto-rotate on cube scene click when no button chosen
+var cubeScene = document.querySelector('.cube-scene');
+if(cubeScene){
+  cubeScene.addEventListener('click', function(){
+    if(currentFace >= 0){
+      currentFace = -1;
+      cubeAutoRotate = true;
+      document.querySelectorAll('.cube-btn').forEach(function(b){b.classList.remove('active');});
+      if(cubeEl){ cubeEl.style.animation = ''; cubeEl.style.transform = ''; }
+    }
+  });
+}
+
+
+// ── COUNT UTILITY ──
+function countTo(el,target,suffix,dur){var s=0,step=target/60;var iv=setInterval(function(){s=Math.min(s+step,target);el.textContent=Math.round(s*10)/10+suffix;if(s>=target)clearInterval(iv);},dur/60);}
+
+// ── KPI COUNTERS ──
+var kpiObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){var k1=document.getElementById('kpi1'),k2=document.getElementById('kpi2'),k3=document.getElementById('kpi3'),k4=document.getElementById('kpi4');if(k1)countTo(k1,25,'',700);if(k2)countTo(k2,95,'%',800);if(k3)countTo(k3,5,'+',600);if(k4)countTo(k4,4,'',500);kpiObs.disconnect();}});},{threshold:0.4});
+var dashEl=document.querySelector('.dash');if(dashEl)kpiObs.observe(dashEl);
+
+// ── IMPACT COUNTERS ──
+var impObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.imp-num').forEach(function(el){var target=parseFloat(el.dataset.target),sfx=el.dataset.sfx||'';var s=0,step=target/50;var iv=setInterval(function(){s=Math.min(s+step,target);el.textContent=Math.round(s)+sfx;if(s>=target)clearInterval(iv);},900/50);});impObs.disconnect();}});},{threshold:0.4});
+var impEl=document.getElementById('impact');if(impEl)impObs.observe(impEl);
+
+// ── HERO BADGE COUNTERS ──
+var badgeObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.hb-num').forEach(function(el){var target=parseInt(el.dataset.count)||0;var s=0,step=Math.ceil(target/40);var iv=setInterval(function(){s=Math.min(s+step,target);el.textContent=s;if(s>=target)clearInterval(iv);},30);});badgeObs.disconnect();}});},{threshold:0.5});
+var badgeEl=document.querySelector('.h-badge');if(badgeEl)badgeObs.observe(badgeEl);
+
+// ── SKILL BARS ──
+var barObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.sb-fill').forEach(function(bar){bar.style.width=bar.dataset.pct+'%';});barObs.disconnect();}});},{threshold:0.3});
+var barsEl=document.getElementById('skillBars');if(barsEl)barObs.observe(barsEl);
+
+// ── TIMELINE ITEMS ──
+var tlObs=new IntersectionObserver(function(entries){entries.forEach(function(e,i){if(e.isIntersecting)setTimeout(function(){e.target.classList.add('vis');},i*130);});},{threshold:0.05,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.tl-item').forEach(function(el){tlObs.observe(el);});
+
+// ── TIMELINE LINE (bottom→top) ──
+var tlLineObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){var tl=document.querySelector('.timeline');if(tl)tl.classList.add('line-vis');tlLineObs.disconnect();}});},{threshold:0.05});
+var firstTl=document.querySelector('.tl-item');if(firstTl)tlLineObs.observe(firstTl);
+
+// ── PROCESS STEPS ──
+var procObs=new IntersectionObserver(function(entries){entries.forEach(function(e,i){if(e.isIntersecting)setTimeout(function(){e.target.classList.add('vis');},i*100);});},{threshold:0.05,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.proc-step').forEach(function(el){procObs.observe(el);});
+
+// ── SECTION FADE IN ──
+var secObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.02,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.fis').forEach(function(s){secObs.observe(s);});
+
+// ── SCROLL PROGRESS + HIRE ME + SIDEBAR ──
+window.addEventListener('scroll',function(){
+  var scrolled=window.scrollY,total=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('sp').style.width=(scrolled/total*100)+'%';
+  var hm=document.getElementById('hire-me');if(hm)hm.style.display=scrolled>window.innerHeight*0.7?'block':'none';
+  var current='';
+  document.querySelectorAll('section[id],div[id]').forEach(function(sec){if(scrolled>=sec.offsetTop-250)current=sec.getAttribute('id');});
+  document.querySelectorAll('.sb-a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+current);});
+});
+
+// ── THEME TOGGLE ──
+document.getElementById('themeBtn').addEventListener('click',function(){
+  document.body.classList.toggle('dark');
+  this.textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+  var dark=document.body.classList.contains('dark');
+  var vars={
+    '--bg':dark?'#060b18':'#f8faff','--bg2':dark?'#0a1020':'#eef3fc',
+    '--bg3':dark?'#0e1830':'#e4ecf8','--card':dark?'#0d1528':'#ffffff',
+    '--text':dark?'#dce8f5':'#0f172a','--muted':dark?'#6e8caa':'#64748b',
+    '--border':dark?'rgba(30,58,138,0.25)':'rgba(30,58,138,0.15)',
+    '--shadow':dark?'0 4px 24px rgba(0,0,0,0.3)':'0 4px 24px rgba(15,23,42,0.08)',
+    '--shadow-lg':dark?'0 12px 48px rgba(0,0,0,0.4)':'0 12px 48px rgba(15,23,42,0.12)'
+  };
+  Object.keys(vars).forEach(function(k){document.documentElement.style.setProperty(k,vars[k]);});
+});
+
+// ── PROJECT FILTERS ──
+document.querySelectorAll('.f-btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.f-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');var f=btn.dataset.f;document.querySelectorAll('.proj-c').forEach(function(card){card.style.display=(f==='all'||card.dataset.cats.includes(f))?'block':'none';});});});
+
+// ── MODALS ──
+function openM(id){document.getElementById('modal-'+id).classList.add('open');document.body.style.overflow='hidden';}
+function closeM(id){document.getElementById('modal-'+id).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-ov').forEach(function(m){m.addEventListener('click',function(e){if(e.target==m)closeM(m.id.replace('modal-',''));});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.modal-ov.open').forEach(function(m){closeM(m.id.replace('modal-',''));});});
+</script>
+</body>
+</html>
